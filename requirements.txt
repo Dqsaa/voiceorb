@@ -1,0 +1,38 @@
+# One list for both Windows and the Raspberry Pi. Lines ending in "; sys_platform == ..."
+# only install on that system, so `pip install -r requirements.txt` works on both.
+
+# Claude API + config
+anthropic
+python-dotenv
+
+# Audio in (mic) and out
+sounddevice
+numpy
+
+# Local speech-to-text (runs on CPU, downloads the model on first use)
+faster-whisper
+
+# Desktop app / kiosk screen
+PySide6
+
+# Smart plugs (TP-Link Tapo / Kasa) on the local network
+python-kasa
+
+# ---- Windows only ----
+# push-to-talk key, built-in SAPI voice (via comtypes), volume control, building the .exe
+pynput; sys_platform == "win32"
+comtypes; sys_platform == "win32"
+pycaw; sys_platform == "win32"
+pyinstaller; sys_platform == "win32"
+
+# ---- Raspberry Pi (Linux) only ----
+# Piper neural text-to-speech
+piper-tts; sys_platform == "linux"
+# What openWakeWord 0.6.0 needs to run with onnxruntime. openWakeWord itself is in
+# requirements-nodeps.txt: its own dependency list includes tflite-runtime, which has
+# no wheel for Python 3.13 on the Pi, so it's installed with --no-deps (setup.sh does this).
+onnxruntime; sys_platform == "linux"
+tqdm; sys_platform == "linux"
+requests; sys_platform == "linux"
+scipy; sys_platform == "linux"
+scikit-learn; sys_platform == "linux"

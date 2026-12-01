@@ -1,0 +1,38 @@
+# ---- secrets: never commit ----
+# .env anywhere (project root, dist\VoiceOrb\, ...); the example has placeholders only
+.env
+**/.env
+.env.*
+!.env.example
+# the PC shutdown listener's secret, if one is ever copied into the project
+shutdown-secret*.txt
+*.secret
+
+# ---- Python ----
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# ---- build output (scripts\build.ps1 recreates these) ----
+build/
+dist/
+
+# ---- downloaded models (scripts/download_models.py fetches them again) ----
+models/
+*.onnx
+*.onnx.json
+*.tflite
+
+# ---- logs and recordings ----
+*.log
+logs/
+test_recording.wav
+*.wav
+
+# ---- tools ----
+graphify-out/
+.claude/
+CLAUDE.md
+.vscode/
+.idea/

@@ -1,0 +1,24 @@
+# VoiceOrb as a systemd *user* service (setup.sh installs it with the real path).
+# Starts at boot, restarts if it ever stops.
+#   status:   systemctl --user status voiceorb
+#   logs:     journalctl --user-unit voiceorb -f          (timing only: add  -g timing)
+#   restart:  systemctl --user restart voiceorb     (e.g. after editing .env)
+
+[Unit]
+Description=VoiceOrb voice assistant
+Wants=pipewire.service wireplumber.service
+After=pipewire.service wireplumber.service
+# keep restarting forever (the default gives up after 5 quick failures)
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=@APP_DIR@/scripts/pi/run.sh
+Restart=always
+RestartSec=5
+# print logs straight to the journal; no .pyc writes to the SD card
+Environment=PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+# the Pi also runs a Minecraft server: VoiceOrb can never take more than 1.5 GB
+MemoryMax=1536M
+
+[Install]
+WantedBy=default.target

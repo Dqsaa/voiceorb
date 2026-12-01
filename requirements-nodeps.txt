@@ -1,0 +1,5 @@
+# Installed with `pip install --no-deps -r requirements-nodeps.txt` (setup.sh does this, Pi only).
+# openWakeWord 0.6.0 lists tflite-runtime as a Linux dependency, but VoiceOrb runs it with
+# onnxruntime, and tflite-runtime has no wheel for Python 3.13 on the Pi. Without --no-deps,
+# pip backtracks to the old 0.4.0, which doesn't work. Its real dependencies are in requirements.txt.
+openwakeword==0.6.0
